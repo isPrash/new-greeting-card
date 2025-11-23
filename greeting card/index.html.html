@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Merry Christmas — For You ❤️</title>
+  <style>
+    :root{--bg:#0b1020;--card:#111328;--accent:#ff6b81;--gold:#ffd26a}
+    *{box-sizing:border-box}
+    body,html{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{background:linear-gradient(180deg,#071226 0%, #0b1020 60%);color:#fff;display:flex;align-items:center;justify-content:center;padding:2rem}
+    .card{width:100%;max-width:920px;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));border-radius:20px;box-shadow:0 10px 40px rgba(2,6,23,0.7);overflow:hidden;position:relative;padding:36px}
+    header{display:flex;align-items:center;gap:20px}
+    .tree{width:80px;height:80px;border-radius:12px;background:linear-gradient(180deg,#11324b,#08233a);display:flex;align-items:center;justify-content:center;font-size:36px}
+    h1{font-size:28px;margin:0;line-height:1}
+    p.lead{margin:6px 0 0;color:#d7e6ffcc}
+    .main{display:flex;gap:28px;margin-top:26px;flex-wrap:wrap}
+    .left{flex:1;min-width:260px}
+    .right{width:320px;min-width:260px}
+    .scene{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;padding:18px;position:relative;overflow:hidden;min-height:320px}
+    .message{font-size:20px;line-height:1.4;margin:0;color:#ffeef6}
+    .message .muted{color:#ffdfe9;font-size:14px;display:block;margin-top:12px}
+
+    /* typing */
+    .typed{font-weight:700;color:var(--accent);font-size:20px;margin-bottom:8px}
+
+    /* buttons */
+    .controls{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+    .btn{background:linear-gradient(90deg,var(--accent),#ff8aa8);border:none;padding:10px 14px;border-radius:12px;color:#111;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(255,107,129,0.12)}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:#fff}
+
+    /* modal */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(3,6,14,0.7);display:flex;align-items:center;justify-content:center;z-index:200;opacity:0;pointer-events:none;transition:opacity .25s}
+    .modal{background:var(--card);width:clamp(300px,60%,720px);border-radius:12px;padding:22px;box-shadow:0 12px 40px rgba(2,6,23,0.7);} 
+    .modal.show{transform:translateY(0)}
+    .modal-backdrop.show{opacity:1;pointer-events:auto}
+
+    /* hearts & snow canvas container */
+    #effects{position:absolute;inset:0;pointer-events:none;z-index:2}
+
+    /* small footer */
+    footer{display:flex;align-items:center;justify-content:space-between;margin-top:18px;color:#c8d4ff66;font-size:13px}
+
+    /* responsive */
+    @media (max-width:720px){.main{flex-direction:column}.right{order:-1;width:100%}}
+  </style>
+</head>
+<body>
+  <div class="card" role="main">
+    <div id="effects"></div>
+    <header>
+      <div class="tree">🎄</div>
+      <div>
+        <div class="typed" id="typed">To my favourite person...</div>
+        <h1>Merry Christmas, baby ✨</h1>
+        <p class="lead">A tiny page made just for you — hearts, snow, and soft piano.</p>
+      </div>
+      <div style="margin-left:auto;text-align:right">
+        <small style="opacity:.8">Made with ❤️</small>
+      </div>
+    </header>
+
+    <div class="main">
+      <div class="left">
+        <div class="scene">
+          <p class="message" id="mainMessage">"Merry Christmas, baby ✨<br>You're the snow to my winter,<br>the lights to my tree,<br>and the cozy feeling I never want to lose.<br><span class="muted">Now come here and let me hug my favourite present.</span>"</p>
+
+          <div class="controls">
+            <button class="btn" id="unwrapBtn">🎁 Click to unwrap your gift</button>
+            <button class="btn ghost" id="surpriseBtn">❤️ Tap for a surprise</button>
+            <button class="btn" id="letterBtn">✉️ Open your Christmas letter</button>
+          </div>
+
+          <div style="margin-top:16px;display:flex;gap:12px;align-items:center">
+            <audio id="bgAudio" loop preload="auto">
+              <!-- Using uploaded local file -->
+              <source src="soft-ambient-348052.mp3" type="audio/mpeg">
+              Your browser does not support the audio element.
+            </audio>
+            <button class="btn ghost" id="playAudio">▶ Play music</button>
+            <small style="opacity:.9">Soft piano</small>
+          </div>
+
+          <div id="giftReveal" style="margin-top:18px;display:block;background:linear-gradient(90deg,#0f1b2a,#071226);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)">
+            <strong>Christmas Wish Jar 🎄✨</strong>
+            <div style="margin-top:8px;color:#ffdfe9">25 little things I love about you. Open one each day. ❤️</div>
+          </div>
+
+          <!-- Wish Jar button -->
+          <div style="margin-top:12px">
+            <button class="btn" id="wishJarBtn">✨ Open today's wish</button>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="scene" style="min-height:220px;display:flex;flex-direction:column;justify-content:center;align-items:center">
+          <div style="font-size:42px;filter:drop-shadow(0 8px 18px rgba(0,0,0,0.7))">❄️</div>
+          <div style="text-align:center;margin-top:12px;color:#ffdfe9">Snow & hearts for you</div>
+
+          <div style="margin-top:14px;display:flex;gap:10px;align-items:center">
+            <button class="btn" id="photoBtn">Our memories</button>
+            <button class="btn ghost" id="loveBtn">Press me if you love me 😏</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div>Made by yours.Christmas 2025</div>
+    </footer>
+  </div>
+
+  <!-- Modal for the long letter -->
+  <div id="modalBackdrop" class="modal-backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <h3 style="margin-top:0">My Christmas Letter</h3>
+      <p style="line-height:1.6;margin-bottom:14px">Merry Christmas, my love.<br>This year gave me many blessings, but nothing compares to you. Thank you for making my days softer, my heart fuller, and my life warmer than any winter night. You're my favourite gift — not just this Christmas, but always.</p>
+      <div style="display:flex;gap:10px;justify-content:flex-end">
+        <button class="btn ghost" id="closeModal">Close</button>
+        <button class="btn" id="heartModalBtn">Send a kiss 💋</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // All interactive JS in one block to avoid duplicated scripts or multiline string issues
+    document.addEventListener('DOMContentLoaded', () => {
+      // Typing effect
+      const typedEl = document.getElementById('typed');
+      const strings = ['To my favourite person...','For the one who lights my winter nights','A tiny page made with all my heart'];
+      let ti = 0, tj = 0, tForward = true;
+      function typeTick(){
+        const s = strings[ti];
+        typedEl.textContent = s.slice(0,tj);
+        if(tForward){ tj++; if(tj> s.length){ tForward=false; setTimeout(typeTick,1200); return } }
+        else { tj--; if(tj<0){ tForward=true; ti=(ti+1)%strings.length } }
+        setTimeout(typeTick,80);
+      }
+      typeTick();
+
+      // Audio controls
+      const audio = document.getElementById('bgAudio');
+      const playBtn = document.getElementById('playAudio');
+      playBtn.addEventListener('click', async ()=>{
+        try{
+          if(audio.paused){
+            // ensure it's loaded then play
+            audio.load();
+            await audio.play();
+            playBtn.textContent = '⏸ Pause music';
+          } else {
+            audio.pause();
+            playBtn.textContent = '▶ Play music';
+          }
+        }catch(err){
+          console.warn('Playback failed:', err);
+          alert('Playback blocked by the browser or file not accessible. Try opening this page in a normal browser tab or run a local server.');
+          playBtn.textContent = '▶ Play music';
+        }
+      });
+
+      // Modal
+      const modal = document.getElementById('modalBackdrop');
+      function openModal(){ modal.classList.add('show'); modal.setAttribute('aria-hidden','false') }
+      function closeModal(){ modal.classList.remove('show'); modal.setAttribute('aria-hidden','true') }
+      document.getElementById('letterBtn').addEventListener('click', openModal);
+      document.getElementById('closeModal').addEventListener('click', closeModal);
+      document.getElementById('heartModalBtn').addEventListener('click', ()=>{ spawnBurst(30); closeModal(); });
+
+      // Particles (snow + hearts)
+      const effects = document.getElementById('effects');
+      const canvas = document.createElement('canvas');
+      effects.appendChild(canvas);
+      const ctx = canvas.getContext('2d');
+      let W, H;
+      function resize(){ W = canvas.width = effects.clientWidth; H = canvas.height = effects.clientHeight }
+      window.addEventListener('resize', resize); resize();
+
+      const particles = [];
+      function rand(min,max){ return Math.random()*(max-min)+min }
+      class Particle{ constructor(x,y,vy,ax,size,type){ this.x=x; this.y=y; this.vy=vy; this.ax=ax; this.size=size; this.type=type; this.life=0 } step(){ this.x+=this.ax; this.y+=this.vy; this.vy+=0.01; this.life+=1 } draw(ctx){ if(this.type==='snow'){ ctx.beginPath(); ctx.arc(this.x,this.y,this.size,0,Math.PI*2); ctx.fillStyle='rgba(255,255,255,0.85)'; ctx.fill() } else { ctx.beginPath(); ctx.fillStyle='rgba(255,107,129,0.95)'; ctx.font = (this.size*10) + 'px serif'; ctx.fillText('❤', this.x, this.y) } } }
+      function spawnSnow(){ for(let k=0;k<2;k++){ particles.push(new Particle(rand(0,W), -10, rand(0.3,1.2), rand(-0.5,0.5), rand(1,3), 'snow')) } }
+      function spawnBurst(n){ for(let i=0;i<n;i++){ particles.push(new Particle(W/2 + rand(-40,40), H/2 + rand(-40,40), rand(-3,-1), rand(-1,1), rand(1.6,2.6), 'heart')) } }
+      function spawnBigHeart(){ for(let i=0;i<11;i++){ particles.push(new Particle(W/2 + rand(-80,80), H/2 + rand(-80,80), rand(-5,-1), rand(-1.5,1.5), rand(2.2,4), 'heart')) } }
+      function loop(){ ctx.clearRect(0,0,W,H); spawnSnow(); for(let i=particles.length-1;i>=0;i--){ const p = particles[i]; p.step(); p.draw(ctx); if(p.y>H+40||p.x<-50||p.x>W+50||p.life>400) particles.splice(i,1) } requestAnimationFrame(loop) }
+      loop();
+
+      // Buttons
+      document.getElementById('unwrapBtn').addEventListener('click', ()=>{ const g = document.getElementById('giftReveal'); g.style.display = g.style.display === 'none' ? 'block' : 'none'; spawnBurst(12); });
+      document.getElementById('surpriseBtn').addEventListener('click', ()=>{ spawnBurst(20); });
+      document.getElementById('loveBtn').addEventListener('click', ()=>{ spawnBigHeart(); });
+      document.getElementById('photoBtn').addEventListener('click', ()=>{ const msg = document.getElementById('mainMessage'); msg.innerHTML = 'Our memories ❤️<br><small class="muted">(dunno what to add here)</small>';spawnBurst(18);});
+
+      // Wish Jar feature
+      const wishMessages = [
+        "I love the way you say my name.",
+        "You make every distance feel smaller.",
+        "Your smile is my favourite place.",
+        "I think of you more than I admit.",
+        "You make my heart feel light.",
+        "I adore your voice so much.",
+        "Thank you for being patient with me.",
+        "You make me want to be better.",
+        "Your messages are my comfort.",
+        "I miss you in the softest ways.",
+        "You're my safe place across the miles.",
+        "You make even silence feel special.",
+        "I love the way you care.",
+        "You're the first person I want to share things with.",
+        "You make love feel easy.",
+        "You're my favourite notification.",
+        "I feel lucky to have you.",
+        "You're my warm December thought.",
+        "I love the excitement you bring into my days.",
+        "You make me feel chosen.",
+        "I adore the way you love.",
+        "You make long-distance worth it.",
+        "You're the best part of my daily routine.",
+        "You're my Christmas wish.",
+        "I love you more each day."
+      ];
+
+      const wishBtn = document.getElementById('wishJarBtn');
+      if(!wishBtn){ console.warn('Wish Jar button not found'); return; }
+
+      // When previewing locally, date may not be intended; allow reading based on stored progress or today's date.
+      function getCurrentIndex(){
+        // Use stored progress if exists, otherwise use today's date (limited to 25)
+        const progress = localStorage.getItem('wishJarProgress');
+        if(progress){
+          const p = parseInt(progress,10);
+          if(!isNaN(p)) return Math.min(p, 24);
+        }
+        const today = new Date();
+        const day = today.getDate();
+        return Math.min(Math.max(day - 1, 0), 24);
+      }
+
+      wishBtn.addEventListener('click', ()=>{
+        const today = new Date();
+        const todayKey = today.toDateString();
+        const lastOpenedKey = localStorage.getItem('wishJarLastOpened');
+        if(lastOpenedKey === todayKey){
+          alert('You already opened today\'s wish — come back tomorrow for the next one 💖✨');
+          return;
+        }
+
+        const index = getCurrentIndex();
+        if(index >= wishMessages.length){
+          alert('All 25 messages opened 🎄❤️');
+          return;
+        }
+
+        const msg = 'Day ' + (index + 1) + ' message:\n\n' + wishMessages[index] + '\n\nCome back tomorrow for the next one 💖✨';
+        alert(msg);
+
+        // mark opened today and advance progress
+        localStorage.setItem('wishJarLastOpened', todayKey);
+        const prog = Math.min(index + 1, wishMessages.length - 1);
+        localStorage.setItem('wishJarProgress', prog);
+      });
+
+      // keyboard shortcut to toggle music (K)
+      window.addEventListener('keydown', (e)=>{ if(e.key.toLowerCase() === 'k'){ if(audio.paused){ audio.play().catch(()=>{}); playBtn.textContent='⏸ Pause music' } else { audio.pause(); playBtn.textContent='▶ Play music' } } });
+
+      console.log('Interactive scripts initialized');
+    });
+  </script>
+</body>
+</html>
